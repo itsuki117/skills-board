@@ -24,9 +24,11 @@ SKILL.md を追加・編集したら、ブラウザを再読み込みするだ�
 | ツール | フォルダ |
 | --- | --- |
 | Claude Code | `~/.claude/skills` |
-| Codex | `~/.codex/skills` |
+| Codex | `~/.codex/skills`、プラグイン: `~/.codex/plugins/cache` |
 
 各フォルダの下を 4 階層まで探し、`<スキル名>/SKILL.md` をスキルとして読みます。
+プラグインのフォルダ(`pluginDirs`)は 8 階層まで再帰して `**/skills/<スキル名>/SKILL.md` を読みます(例: `openai-curated-remote/<プラグイン>/skills/<スキル名>/SKILL.md`)。
+同じスキル名(またはフォルダ名)が `skillDirs` にもある場合は `skillDirs` 側を表示します。
 変更・追加はリポジトリ直下に `skills-board.config.json` を作ります(git 管理外)。
 
 ```json

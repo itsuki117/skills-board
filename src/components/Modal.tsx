@@ -23,7 +23,8 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
 export const CONFIG_EXAMPLE = `{
   "tools": [
     { "id": "claude-code", "skillDirs": ["~/.claude/skills"] },
-    { "id": "codex", "skillDirs": ["~/.codex/skills"] },
+    { "id": "codex", "skillDirs": ["~/.codex/skills"],
+      "pluginDirs": ["~/.codex/plugins/cache"] },
     { "id": "gemini", "name": "Gemini CLI",
       "description": "ターミナルで動くAIエージェント",
       "skillDirs": ["~/.gemini/skills"] }

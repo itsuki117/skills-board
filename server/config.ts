@@ -7,6 +7,11 @@ export interface ToolConfig {
   name: string;
   description: string;
   skillDirs: string[];
+  /**
+   * プラグインキャッシュのフォルダ。配下を再帰して skills/<名前>/SKILL.md を拾う。
+   * skillDirs と同名のスキルは skillDirs 側を優先する。
+   */
+  pluginDirs?: string[];
 }
 
 export interface BoardConfig {
@@ -28,6 +33,7 @@ export const DEFAULT_TOOLS: ToolConfig[] = [
     name: 'Codex',
     description: 'コード生成と開発支援に特化',
     skillDirs: ['~/.codex/skills'],
+    pluginDirs: ['~/.codex/plugins/cache'],
   },
 ];
 
@@ -57,11 +63,14 @@ export function loadConfig(): BoardConfig {
     if (!t.id) continue;
     const existing = tools.find((x) => x.id === t.id);
     if (existing) Object.assign(existing, t);
-    else tools.push({ id: t.id, name: t.name ?? t.id, description: t.description ?? '', skillDirs: t.skillDirs ?? [] });
+    else tools.push({ id: t.id, name: t.name ?? t.id, description: t.description ?? '', skillDirs: t.skillDirs ?? [], pluginDirs: t.pluginDirs ?? [] });
   }
 
   if (DEMO) {
-    for (const t of tools) t.skillDirs = [path.join(ROOT, 'examples', t.id)];
+    for (const t of tools) {
+      t.skillDirs = [path.join(ROOT, 'examples', t.id)];
+      t.pluginDirs = [path.join(ROOT, 'examples', 'plugins', t.id)];
+    }
   }
 
   return { tools, categoryOverrides: user.categoryOverrides ?? {} };

@@ -34,6 +34,34 @@ function findSkillFiles(dir: string, depth = 0): string[] {
   return out;
 }
 
+const PLUGIN_MAX_DEPTH = 8;
+
+/** プラグインキャッシュ以下の `skills/<名前>/SKILL.md` を探す(例: openai-curated-remote/<plugin>/skills/<名前>/SKILL.md) */
+function findPluginSkillFiles(dir: string, depth = 0): string[] {
+  let entries: fs.Dirent[];
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  const out: string[] = [];
+  if (depth > 1 && path.basename(path.dirname(dir)) === 'skills' && entries.some((e) => e.isFile() && e.name === 'SKILL.md')) {
+    out.push(path.join(dir, 'SKILL.md'));
+    return out;
+  }
+  if (depth >= PLUGIN_MAX_DEPTH) return out;
+  for (const e of entries) {
+    if (e.name.startsWith('.') || e.name === 'node_modules') continue;
+    const full = path.join(dir, e.name);
+    let isDir = e.isDirectory();
+    if (e.isSymbolicLink()) {
+      try { isDir = fs.statSync(full).isDirectory(); } catch { isDir = false; }
+    }
+    if (isDir) out.push(...findPluginSkillFiles(full, depth + 1));
+  }
+  return out;
+}
+
 const ASCII = /^[\x00-\x7f]+$/;
 
 function keywordHits(text: string, keywords: string[]): number {
@@ -128,8 +156,10 @@ function readSkill(file: string, toolId: string, id: string, overrides: Record<s
 
 function scanTool(tool: ToolConfig, overrides: Record<string, string>): { tool: Tool; skills: Skill[] } {
   const dirs = tool.skillDirs.map(expandHome);
+  const pluginDirs = (tool.pluginDirs ?? []).map(expandHome);
   const skills: Skill[] = [];
   const used = new Set<string>();
+  const names = new Set<string>();
   for (const dir of dirs) {
     for (const file of findSkillFiles(dir).sort()) {
       const base = path.basename(path.dirname(file));
@@ -138,6 +168,20 @@ function scanTool(tool: ToolConfig, overrides: Record<string, string>): { tool: 
       const skill = readSkill(file, tool.id, id, overrides);
       if (skill) {
         used.add(id);
+        names.add(skill.name);
+        skills.push(skill);
+      }
+    }
+  }
+  // プラグイン側は、skillDirs(や先に見つけたプラグイン)と同じスキル名・フォルダ名なら読まない
+  for (const dir of pluginDirs) {
+    for (const file of findPluginSkillFiles(dir).sort()) {
+      const id = path.basename(path.dirname(file));
+      if (used.has(id)) continue;
+      const skill = readSkill(file, tool.id, id, overrides);
+      if (skill && !names.has(skill.name)) {
+        used.add(id);
+        names.add(skill.name);
         skills.push(skill);
       }
     }
@@ -150,8 +194,8 @@ function scanTool(tool: ToolConfig, overrides: Record<string, string>): { tool: 
       id: tool.id,
       name: tool.name,
       description: tool.description,
-      skillDirs: dirs,
-      available: dirs.some((d) => fs.existsSync(d)),
+      skillDirs: [...dirs, ...pluginDirs],
+      available: [...dirs, ...pluginDirs].some((d) => fs.existsSync(d)),
       skillCount: skills.length,
     },
     skills,
