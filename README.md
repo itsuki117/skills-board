@@ -53,7 +53,7 @@ SKILL.md を追加・編集したら、ブラウザを再読み込みするだ�
     { "id": "claude-code", "extraCategories": [{ "id": "creative", "name": "クリエイティブ制作", "icon": "WandSparkles" }] }
   ],
   "items": [
-    { "tool": "blender", "name": "Toon Lights", "description": "…", "category": "npr", "status": "want", "url": "https://…" },
+    { "tool": "blender", "name": "Make It Toon! Lights and Shadows", "description": "…", "category": "npr", "status": "want", "url": "https://…" },
     { "tool": "claude-code", "name": "動画制作5ツール", "skill": "video-production-stack", "status": "installed" }
   ]
 }

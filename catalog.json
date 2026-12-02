@@ -9,7 +9,18 @@
           "nameEn": "Creative",
           "description": "UI演出・動画・ゲームなど、作品づくりに使うツールとスキル",
           "icon": "WandSparkles",
-          "keywords": ["vfx", "animation", "video", "game", "gamedev", "ui", "アニメ", "動画", "ゲーム", "演出"]
+          "keywords": [
+            "vfx",
+            "animation",
+            "video",
+            "game",
+            "gamedev",
+            "ui",
+            "アニメ",
+            "動画",
+            "ゲーム",
+            "演出"
+          ]
         }
       ]
     },
@@ -26,7 +37,15 @@
           "nameEn": "NPR & Toon",
           "description": "トゥーンシェーディングや手描き風のルックを作るプラグイン",
           "icon": "Palette",
-          "keywords": ["npr", "toon", "トゥーン", "shading", "シェーディング", "ルック", "セル"]
+          "keywords": [
+            "npr",
+            "toon",
+            "トゥーン",
+            "shading",
+            "シェーディング",
+            "ルック",
+            "セル"
+          ]
         },
         {
           "id": "physics",
@@ -34,7 +53,14 @@
           "nameEn": "Physics",
           "description": "シミュレーションや物理演算のプラグイン",
           "icon": "Atom",
-          "keywords": ["physics", "物理", "simulation", "シミュレーション", "cloth", "soft body"]
+          "keywords": [
+            "physics",
+            "物理",
+            "simulation",
+            "シミュレーション",
+            "cloth",
+            "soft body"
+          ]
         },
         {
           "id": "effects",
@@ -42,7 +68,14 @@
           "nameEn": "Effects",
           "description": "コンポジットやVFXなど、画づくりの仕上げに使うプラグイン",
           "icon": "WandSparkles",
-          "keywords": ["effect", "エフェクト", "compositor", "コンポジット", "vfx", "post"]
+          "keywords": [
+            "effect",
+            "エフェクト",
+            "compositor",
+            "コンポジット",
+            "vfx",
+            "post"
+          ]
         }
       ]
     },
@@ -59,7 +92,15 @@
           "nameEn": "Deform & Animation",
           "description": "メッシュの変形やアニメーションを扱うアセット",
           "icon": "Move3d",
-          "keywords": ["lattice", "ラティス", "deform", "変形", "animation", "アニメーション", "rig"]
+          "keywords": [
+            "lattice",
+            "ラティス",
+            "deform",
+            "変形",
+            "animation",
+            "アニメーション",
+            "rig"
+          ]
         },
         {
           "id": "rendering",
@@ -67,7 +108,14 @@
           "nameEn": "Rendering",
           "description": "シェーダーやポストエフェクトなど見た目に関わるアセット",
           "icon": "Palette",
-          "keywords": ["shader", "シェーダー", "rendering", "描画", "toon", "effect"]
+          "keywords": [
+            "shader",
+            "シェーダー",
+            "rendering",
+            "描画",
+            "toon",
+            "effect"
+          ]
         }
       ]
     }
@@ -132,12 +180,13 @@
     },
     {
       "tool": "blender",
-      "id": "toon-lights",
-      "name": "Toon Lights",
-      "description": "トゥーンシェーディングを各ランプに個別に反応させるツール",
+      "id": "make-it-toon",
+      "name": "Make It Toon! Lights and Shadows",
+      "description": "Blender 5.3 の新マテリアルライトノードで、トゥーン/NPRシェーディングをランプごとに制御できるアドオン",
       "category": "npr",
       "status": "want",
-      "url": "https://nico-hartl.itch.io/toon-lights-per-light-toon-shading-for-blender-53"
+      "url": "https://superhivemarket.com/products/make-it-toon",
+      "note": "## できること\n\n- ランプに Key / Rim / Fill の役割を付けて、ランプごとにトゥーンの効き方を制御\n- 実際の影をシェーディングに反映\n- セルアニメ調・ハーフトーン・版画・水彩などのルック\n\n## 版\n\n- **Free版**: ルック5種(個人・非商用のみ)\n- **フル版**: 1.85"
     },
     {
       "tool": "blender",
