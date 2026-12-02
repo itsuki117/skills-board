@@ -1,0 +1,178 @@
+{
+  "tools": [
+    {
+      "id": "claude-code",
+      "extraCategories": [
+        {
+          "id": "creative",
+          "name": "クリエイティブ制作",
+          "nameEn": "Creative",
+          "description": "UI演出・動画・ゲームなど、作品づくりに使うツールとスキル",
+          "icon": "WandSparkles",
+          "keywords": ["vfx", "animation", "video", "game", "gamedev", "ui", "アニメ", "動画", "ゲーム", "演出"]
+        }
+      ]
+    },
+    {
+      "id": "blender",
+      "name": "Blenderプラグイン",
+      "description": "ルック作り・物理・エフェクトのアドオンをまとめて管理",
+      "icon": "Box",
+      "itemLabel": "プラグイン",
+      "categories": [
+        {
+          "id": "npr",
+          "name": "NPR・トゥーン",
+          "nameEn": "NPR & Toon",
+          "description": "トゥーンシェーディングや手描き風のルックを作るプラグイン",
+          "icon": "Palette",
+          "keywords": ["npr", "toon", "トゥーン", "shading", "シェーディング", "ルック", "セル"]
+        },
+        {
+          "id": "physics",
+          "name": "物理",
+          "nameEn": "Physics",
+          "description": "シミュレーションや物理演算のプラグイン",
+          "icon": "Atom",
+          "keywords": ["physics", "物理", "simulation", "シミュレーション", "cloth", "soft body"]
+        },
+        {
+          "id": "effects",
+          "name": "エフェクト",
+          "nameEn": "Effects",
+          "description": "コンポジットやVFXなど、画づくりの仕上げに使うプラグイン",
+          "icon": "WandSparkles",
+          "keywords": ["effect", "エフェクト", "compositor", "コンポジット", "vfx", "post"]
+        }
+      ]
+    },
+    {
+      "id": "unity",
+      "name": "Unityアセット",
+      "description": "ゲーム開発で使うUnityのアセット・ツール",
+      "icon": "Gamepad2",
+      "itemLabel": "アセット",
+      "categories": [
+        {
+          "id": "deform",
+          "name": "変形・アニメーション",
+          "nameEn": "Deform & Animation",
+          "description": "メッシュの変形やアニメーションを扱うアセット",
+          "icon": "Move3d",
+          "keywords": ["lattice", "ラティス", "deform", "変形", "animation", "アニメーション", "rig"]
+        },
+        {
+          "id": "rendering",
+          "name": "描画・シェーダー",
+          "nameEn": "Rendering",
+          "description": "シェーダーやポストエフェクトなど見た目に関わるアセット",
+          "icon": "Palette",
+          "keywords": ["shader", "シェーダー", "rendering", "描画", "toon", "effect"]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "tool": "claude-code",
+      "id": "sakuga-vfx",
+      "skill": "sakuga-vfx",
+      "name": "Sakuga VFX",
+      "description": "アニメ風UI Webコンポーネント集。Claude Code のスキル化済み。",
+      "category": "creative",
+      "status": "installed",
+      "url": "https://github.com/finktheartist/sakuga-vfx"
+    },
+    {
+      "tool": "claude-code",
+      "id": "aura-clash-ui",
+      "name": "Aura Clash UI",
+      "description": "Web UI コンポーネント集",
+      "category": "creative",
+      "status": "want",
+      "url": "https://github.com/finktheartist/aura-clash-ui"
+    },
+    {
+      "tool": "claude-code",
+      "id": "gamedev",
+      "name": "gamedev",
+      "description": "Claude Code 用のゲーム開発プラグイン。79スキル収録。",
+      "category": "creative",
+      "status": "want",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"
+    },
+    {
+      "tool": "claude-code",
+      "id": "rea",
+      "name": "REA (Reverse Engineer Anything)",
+      "description": "MCP 接続でアプリの仕組みを解析する無料ツール",
+      "category": "integration",
+      "status": "want",
+      "url": "https://github.com/morluto/rea"
+    },
+    {
+      "tool": "claude-code",
+      "id": "craft-anything",
+      "name": "Craft Anything",
+      "description": "ソフトの仕組みを調べて丸ごと作り直すオープンソースツール",
+      "category": "dev-support",
+      "status": "want",
+      "url": "https://github.com/storytold/craft-anything"
+    },
+    {
+      "tool": "claude-code",
+      "id": "video-production-stack",
+      "skill": "video-production-stack",
+      "name": "動画制作5ツール",
+      "description": "yt-dlp / Manim / Whisper / FFmpeg / Remotion。video-production-stack としてスキル化済み。",
+      "category": "creative",
+      "status": "installed",
+      "icon": "Clapperboard",
+      "note": "使うツール\n\n- **yt-dlp**: 動画のダウンロード\n- **Manim**: 数式・図解アニメーション\n- **Whisper**: 文字起こし\n- **FFmpeg**: 変換・カット・結合\n- **Remotion**: React で動画を作る"
+    },
+    {
+      "tool": "blender",
+      "id": "toon-lights",
+      "name": "Toon Lights",
+      "description": "トゥーンシェーディングを各ランプに個別に反応させるツール",
+      "category": "npr",
+      "status": "want",
+      "url": "https://nico-hartl.itch.io/toon-lights-per-light-toon-shading-for-blender-53"
+    },
+    {
+      "tool": "blender",
+      "id": "mani-npr",
+      "name": "MANI NPR",
+      "description": "NPR パネル。ルックをワンクリックで切り替え",
+      "category": "npr",
+      "status": "want",
+      "url": "https://courses.manisalguero.com/courses/mani-npr-blender"
+    },
+    {
+      "tool": "blender",
+      "id": "goo-physics",
+      "name": "Goo Physics",
+      "description": "アニメ向けの物理エンジン",
+      "category": "physics",
+      "status": "want",
+      "url": "https://superhivemarket.com/products/goo-physics"
+    },
+    {
+      "tool": "blender",
+      "id": "passthru",
+      "name": "PASSTHRU",
+      "description": "Blender Compositor エフェクトの無料配布企画",
+      "category": "effects",
+      "status": "reference"
+    },
+    {
+      "tool": "unity",
+      "id": "lattice-modifier",
+      "name": "Lattice Modifier",
+      "description": "Unity 用のラティス変形アセット",
+      "category": "deform",
+      "status": "want",
+      "url": "https://harryheath.com/lattice"
+    }
+  ]
+}

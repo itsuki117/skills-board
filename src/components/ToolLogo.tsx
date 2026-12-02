@@ -1,4 +1,5 @@
 import { Hexagon } from 'lucide-react';
+import { Icon } from './Icon';
 
 function Starburst({ size }: { size: number }) {
   const rays = Array.from({ length: 12 }, (_, i) => i * 30);
@@ -18,9 +19,16 @@ function Starburst({ size }: { size: number }) {
   );
 }
 
-export function ToolLogo({ toolId, name, size = 44 }: { toolId: string; name: string; size?: number }) {
+export function ToolLogo({ toolId, name, icon, size = 44 }: { toolId: string; name: string; icon?: string; size?: number }) {
   if (toolId === 'claude-code') return <Starburst size={size} />;
   if (toolId === 'codex') return <Hexagon size={size} strokeWidth={1.6} color="#1d1d24" />;
+  if (icon) {
+    return (
+      <span className="tool-initial" style={{ width: size, height: size }}>
+        <Icon name={icon} size={size * 0.58} color="#fff" />
+      </span>
+    );
+  }
   return (
     <span className="tool-initial" style={{ width: size, height: size, fontSize: size * 0.45 }}>
       {name.slice(0, 1).toUpperCase()}

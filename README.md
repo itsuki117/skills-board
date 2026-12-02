@@ -41,6 +41,29 @@ SKILL.md を追加・編集したら、ブラウザを再読み込みするだ�
 }
 ```
 
+## カタログ(SKILL.md の無い項目)
+
+`catalog.json` に書いた項目も、スキャンしたスキルと同じボードに並びます。一覧では「カタログ」バッジと点線の枠で区別し、ステータス(導入済み / 試したい / 参考)のバッジも付きます。カテゴリ画面ではステータスで絞り込めます。
+
+```json
+{
+  "tools": [
+    { "id": "blender", "name": "Blenderプラグイン", "description": "…", "icon": "Box", "itemLabel": "プラグイン",
+      "categories": [{ "id": "npr", "name": "NPR・トゥーン", "nameEn": "NPR & Toon", "description": "…", "icon": "Palette", "keywords": ["toon"] }] },
+    { "id": "claude-code", "extraCategories": [{ "id": "creative", "name": "クリエイティブ制作", "icon": "WandSparkles" }] }
+  ],
+  "items": [
+    { "tool": "blender", "name": "Toon Lights", "description": "…", "category": "npr", "status": "want", "url": "https://…" },
+    { "tool": "claude-code", "name": "動画制作5ツール", "skill": "video-production-stack", "status": "installed" }
+  ]
+}
+```
+
+- `tools`: 新しいツール枠(Blender、Unity など)を足すか、既存のツールに設定を足します。`categories` を書くとそのツール専用のカテゴリになり、`extraCategories` は既定の6カテゴリに追加します。
+- `items`: `tool` と `name` が必須。`category` はカテゴリIDか名前(省略時はキーワードで自動)、`status` は `installed` / `want` / `reference`(日本語でも可)、`note` は詳細画面に出すメモ(Markdown)です。
+- `skill` に同じツールのスキルのフォルダ名を書くと、別項目にはせず、そのスキルにステータスとリンクを付けます。
+- 別の場所のファイルを使うときは `skills-board.config.json` に `"catalogFiles": ["~/catalog.json"]` と書きます。
+
 ## カテゴリ
 
 開発支援 / プロジェクト管理 / 開発効率化 / 拡張・連携 / 技術ドキュメント / カスタマイズ・運用(どれにも当たらないものは「その他」)。

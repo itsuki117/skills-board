@@ -14,6 +14,7 @@ export function ToolHeader(props: {
   backHref: string;
   toolId: string;
   toolName: string;
+  toolIcon?: string;
   count?: number;
   onSettings?: () => void;
   extra?: ReactNode;
@@ -23,7 +24,7 @@ export function ToolHeader(props: {
       <a className="round-btn" href={props.backHref} aria-label="戻る">
         <ArrowLeft size={20} />
       </a>
-      <ToolLogo toolId={props.toolId} name={props.toolName} size={40} />
+      <ToolLogo toolId={props.toolId} name={props.toolName} icon={props.toolIcon} size={40} />
       <div className="tool-header-title">
         <strong>{props.toolName}</strong>
         <span>Skill Board</span>

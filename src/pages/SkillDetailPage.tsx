@@ -3,6 +3,7 @@ import { useState } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { api, useFetch } from '../api';
+import { ItemBadges } from '../components/Badges';
 import { DemoBanner, Status, ToolHeader } from '../components/Header';
 import { Icon } from '../components/Icon';
 import { href } from '../router';
@@ -62,7 +63,7 @@ export default function SkillDetailPage({ toolId, skillId }: { toolId: string; s
 
   return (
     <div className="page narrow">
-      <ToolHeader backHref={back} toolId={toolId} toolName={list?.tool.name ?? toolId} count={list?.tool.skillCount} />
+      <ToolHeader backHref={back} toolId={toolId} toolName={list?.tool.name ?? toolId} toolIcon={list?.tool.icon} count={list?.tool.skillCount} />
       <DemoBanner show={list?.demo} />
       <Status loading={loading} error={error} />
 
@@ -71,18 +72,31 @@ export default function SkillDetailPage({ toolId, skillId }: { toolId: string; s
           <section className="dark-card detail-hero">
             <Icon name={skill.icon} size={56} strokeWidth={1.5} />
             <div className="detail-hero-text">
-              {category && (
-                <a className="detail-chip" href={href.category(toolId, category.id)}>
-                  {category.name}
-                </a>
-              )}
+              <div className="detail-chips">
+                {category && (
+                  <a className="detail-chip" href={href.category(toolId, category.id)}>
+                    {category.name}
+                  </a>
+                )}
+                <ItemBadges item={skill} onDark />
+              </div>
               <h1>{skill.name}</h1>
               <p>{skill.description || '説明なし'}</p>
             </div>
           </section>
 
           <section className="glass detail-meta">
-            <CopyPath path={skill.path} />
+            {skill.url && (
+              <a className="detail-link" href={skill.url} target="_blank" rel="noreferrer">
+                <ExternalLink size={16} />
+                <span>{skill.url}</span>
+              </a>
+            )}
+            {skill.path ? (
+              <CopyPath path={skill.path} />
+            ) : (
+              <p className="muted detail-note">catalog.json の手動エントリです(SKILL.md はありません)。</p>
+            )}
             {extras.length > 0 && (
               <dl className="detail-fm">
                 {extras.map(([k, v]) => (
@@ -101,7 +115,7 @@ export default function SkillDetailPage({ toolId, skillId }: { toolId: string; s
                 {skill.body}
               </ReactMarkdown>
             ) : (
-              <p className="muted">本文はありません。</p>
+              <p className="muted">{skill.source === 'catalog' ? 'メモはありません(catalog.json の note に書けます)。' : '本文はありません。'}</p>
             )}
           </article>
         </>
