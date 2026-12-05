@@ -1,16 +1,56 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import type { CategoryDef } from '../shared/categories';
 
 export interface ToolConfig {
   id: string;
   name: string;
   description: string;
   skillDirs: string[];
+  /**
+   * プラグインキャッシュのフォルダ。配下を再帰して skills/<名前>/SKILL.md を拾う。
+   * skillDirs と同名のスキルは skillDirs 側を優先する。
+   */
+  pluginDirs?: string[];
+  /** 一覧での呼び方。既定は「スキル」 */
+  itemLabel?: string;
+  /** ロゴに使う lucide アイコン名 */
+  icon?: string;
+  /** このツール専用のカテゴリ(指定すると既定の6カテゴリの代わりに使う) */
+  categories?: CategoryDef[];
+  /** 既定(または categories)のカテゴリに足すカテゴリ */
+  extraCategories?: CategoryDef[];
+}
+
+/** catalog.json の手動エントリ(SKILL.md が無いツール・プラグイン・アセットなど) */
+export interface CatalogItem {
+  /** 表示先のツールID(claude-code / codex / blender など) */
+  tool: string;
+  /** 省略時は name から作る */
+  id?: string;
+  name: string;
+  description?: string;
+  /** カテゴリID か カテゴリ名。省略時は名前と説明文から自動 */
+  category?: string;
+  /** installed / want / reference(導入済み / 試したい / 参考 でも可) */
+  status?: string;
+  url?: string;
+  /** 詳細画面に出すメモ(Markdown) */
+  note?: string;
+  icon?: string;
+  /** 同じツールにこのフォルダ名のスキルがあれば、別項目にせずそのスキルに status/url を付ける */
+  skill?: string;
+}
+
+interface CatalogFile {
+  tools?: Partial<ToolConfig>[];
+  items?: CatalogItem[];
 }
 
 export interface BoardConfig {
   tools: ToolConfig[];
+  catalog: CatalogItem[];
   /** スキルID → カテゴリID */
   categoryOverrides: Record<string, string>;
 }
@@ -28,11 +68,13 @@ export const DEFAULT_TOOLS: ToolConfig[] = [
     name: 'Codex',
     description: 'コード生成と開発支援に特化',
     skillDirs: ['~/.codex/skills'],
+    pluginDirs: ['~/.codex/plugins/cache'],
   },
 ];
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 export const CONFIG_PATH = path.join(ROOT, 'skills-board.config.json');
+export const DEFAULT_CATALOG_PATH = path.join(ROOT, 'catalog.json');
 export const DEMO = process.env.SKILLS_BOARD_DEMO === '1';
 
 export function expandHome(p: string): string {
@@ -41,28 +83,47 @@ export function expandHome(p: string): string {
   return path.resolve(ROOT, p);
 }
 
-export function loadConfig(): BoardConfig {
-  let user: Partial<BoardConfig> & { tools?: Partial<ToolConfig>[] } = {};
-  if (fs.existsSync(CONFIG_PATH)) {
-    try {
-      user = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
-    } catch (e) {
-      console.warn(`[skills-board] ${CONFIG_PATH} を読めませんでした:`, e);
-    }
+function readJson<T>(file: string): T | undefined {
+  if (!fs.existsSync(file)) return undefined;
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8')) as T;
+  } catch (e) {
+    console.warn(`[skills-board] ${file} を読めませんでした:`, e);
+    return undefined;
   }
+}
 
-  // 既定ツールに設定ファイルの内容を上書き・追加する
-  const tools = DEFAULT_TOOLS.map((t) => ({ ...t }));
-  for (const t of user.tools ?? []) {
+function mergeTools(tools: ToolConfig[], add: Partial<ToolConfig>[] | undefined) {
+  for (const t of add ?? []) {
     if (!t.id) continue;
     const existing = tools.find((x) => x.id === t.id);
     if (existing) Object.assign(existing, t);
-    else tools.push({ id: t.id, name: t.name ?? t.id, description: t.description ?? '', skillDirs: t.skillDirs ?? [] });
+    else tools.push({ ...t, id: t.id, name: t.name ?? t.id, description: t.description ?? '', skillDirs: t.skillDirs ?? [], pluginDirs: t.pluginDirs ?? [] });
   }
+}
+
+export function loadConfig(): BoardConfig {
+  const user = readJson<{ tools?: Partial<ToolConfig>[]; categoryOverrides?: Record<string, string>; catalogFiles?: string[] }>(CONFIG_PATH) ?? {};
+
+  // 既定ツール ← catalog.json のツール ← 設定ファイルのツール の順に上書き・追加する
+  const tools = DEFAULT_TOOLS.map((t) => ({ ...t }));
+  const catalogFiles = user.catalogFiles?.map(expandHome) ?? [DEFAULT_CATALOG_PATH];
+  const catalog: CatalogItem[] = [];
+  for (const file of catalogFiles) {
+    const c = readJson<CatalogFile>(file);
+    if (!c) continue;
+    mergeTools(tools, c.tools);
+    catalog.push(...(c.items ?? []).filter((i) => i && i.tool && i.name));
+  }
+  mergeTools(tools, user.tools);
 
   if (DEMO) {
-    for (const t of tools) t.skillDirs = [path.join(ROOT, 'examples', t.id)];
+    for (const t of tools) {
+      if (!t.skillDirs.length && !t.pluginDirs?.length) continue; // カタログだけのツール
+      t.skillDirs = [path.join(ROOT, 'examples', t.id)];
+      t.pluginDirs = [path.join(ROOT, 'examples', 'plugins', t.id)];
+    }
   }
 
-  return { tools, categoryOverrides: user.categoryOverrides ?? {} };
+  return { tools, catalog, categoryOverrides: user.categoryOverrides ?? {} };
 }

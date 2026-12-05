@@ -13,7 +13,7 @@ export default function ToolPage({ toolId }: { toolId: string }) {
 
   return (
     <div className="page">
-      <ToolHeader backHref={href.home()} toolId={toolId} toolName={tool?.name ?? toolId}
+      <ToolHeader backHref={href.home()} toolId={toolId} toolName={tool?.name ?? toolId} toolIcon={tool?.icon}
         count={tool?.skillCount} onSettings={() => setSettings(true)} />
       <DemoBanner show={data?.demo} />
       <Status loading={loading} error={error} />
@@ -21,22 +21,28 @@ export default function ToolPage({ toolId }: { toolId: string }) {
       {tool && (
         <div className="tool-layout">
           <aside className="dark-card summary-card">
-            <Terminal size={34} strokeWidth={1.8} />
+            {tool.icon ? <Icon name={tool.icon} size={34} /> : <Terminal size={34} strokeWidth={1.8} />}
             <div>
               <h2>{tool.name}</h2>
-              <p>開発のための<br />スキルボード</p>
+              <p>開発のための<br />{tool.itemLabel}ボード</p>
             </div>
             <div className="summary-total">
-              <span>総スキル数</span>
+              <span>総{tool.itemLabel}数</span>
               <b>{tool.skillCount}</b>
             </div>
           </aside>
 
           {tool.skillCount === 0 ? (
             <div className="empty glass">
-              <h3>スキルが見つかりません</h3>
-              <p>次のフォルダの下に <code>*/SKILL.md</code> がありませんでした。</p>
-              <ul>{tool.skillDirs.map((d) => <li key={d}><code>{d}</code></li>)}</ul>
+              <h3>{tool.itemLabel}が見つかりません</h3>
+              {tool.skillDirs.length > 0 ? (
+                <>
+                  <p>次のフォルダの下に <code>*/SKILL.md</code> がありませんでした。</p>
+                  <ul>{tool.skillDirs.map((d) => <li key={d}><code>{d}</code></li>)}</ul>
+                </>
+              ) : (
+                <p><code>catalog.json</code> にこのツールの項目がまだありません。</p>
+              )}
               <p className="muted">場所が違う場合は右上の設定ボタンから変更方法を確認できます。</p>
             </div>
           ) : (
@@ -58,10 +64,19 @@ export default function ToolPage({ toolId }: { toolId: string }) {
 
       {settings && tool && (
         <Modal title="読み込み設定" onClose={() => setSettings(false)}>
-          <p>{tool.name} のスキルは次のフォルダから読み込んでいます。</p>
-          <ul className="dir-list">
-            {tool.skillDirs.map((d) => <li key={d}><code>{d}</code></li>)}
-          </ul>
+          {tool.skillDirs.length > 0 && (
+            <>
+              <p>{tool.name} のスキルは次のフォルダから読み込んでいます。</p>
+              <ul className="dir-list">
+                {tool.skillDirs.map((d) => <li key={d}><code>{d}</code></li>)}
+              </ul>
+            </>
+          )}
+          <p>
+            SKILL.md の無い項目は、リポジトリ直下の <code>catalog.json</code> の <code>items</code> に
+            <code>tool</code>・<code>name</code>・<code>description</code>・<code>category</code>・
+            <code>status</code>(installed / want / reference)・<code>url</code> を書くと表示されます。
+          </p>
           <p>
             変更するにはリポジトリ直下の <code>skills-board.config.json</code> を編集します。
             カテゴリは SKILL.md の frontmatter に <code>category: 開発支援</code> のように書くか、

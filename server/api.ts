@@ -41,7 +41,7 @@ function handle(req: IncomingMessage, res: ServerResponse, next: () => void) {
         return skill ? send(res, 200, skill) : send(res, 404, { error: 'skill not found' });
       }
       const skills = result.skills.map(toSummary);
-      const body: ToolSkillsResponse = { demo: DEMO, tool: result.tool, categories: categoriesFor(skills), skills };
+      const body: ToolSkillsResponse = { demo: DEMO, tool: result.tool, categories: categoriesFor(skills, result.defs), skills };
       return send(res, 200, body);
     }
     return send(res, 404, { error: 'not found' });

@@ -26,11 +26,14 @@ export default function HomePage() {
       <div className="tool-cards">
         {data?.tools.map((t, i) => (
           <a key={t.id} href={href.tool(t.id)} className={`tool-card glass tone-${i % 2 === 0 ? 'warm' : 'cool'}`}>
-            <ToolLogo toolId={t.id} name={t.name} size={52} />
+            <ToolLogo toolId={t.id} name={t.name} icon={t.icon} size={52} />
             <h2>{t.name}</h2>
             <p>{t.description}</p>
             <div className="tool-card-foot">
-              <span className="tool-count">{t.available ? `${t.skillCount} スキル` : 'フォルダなし'}</span>
+              <span className="tool-count">
+                {t.available ? `${t.skillCount} ${t.itemLabel}` : 'フォルダなし'}
+                {t.catalogCount > 0 && t.catalogCount < t.skillCount && <small>(うちカタログ {t.catalogCount})</small>}
+              </span>
               <span className="arrow-btn"><ArrowRight size={18} /></span>
             </div>
           </a>
@@ -50,6 +53,10 @@ export default function HomePage() {
           </p>
           <pre className="code-block">{CONFIG_EXAMPLE}</pre>
           <p className="muted">各フォルダの下にある <code>*/SKILL.md</code> をスキルとして読み込みます。</p>
+          <p>
+            SKILL.md の無いツールやプラグイン(Blender のアドオンなど)は、リポジトリ直下の <code>catalog.json</code> に
+            ツールと項目を書くと、同じボードに並びます。
+          </p>
         </Modal>
       )}
     </div>
